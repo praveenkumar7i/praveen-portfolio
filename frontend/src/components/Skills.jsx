@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import { Code2, Database, BrainCircuit, TerminalSquare } from "lucide-react";
+import API from "../api";
 
 // Helper map for lucide icons since DB stores names
 const getIcon = (category) => {
@@ -21,8 +21,7 @@ const Skills = () => {
   useEffect(() => {
     const fetchSkills = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-        const res = await axios.get(`${apiUrl}/skills`);
+        const res = await API.get("/api/skills");
         console.log("Skills API Response:", res.data);
         setSkills(res.data);
       } catch (error) {

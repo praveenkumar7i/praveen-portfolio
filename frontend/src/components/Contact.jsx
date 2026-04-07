@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import { Send, MapPin, Mail, Phone, Code } from "lucide-react";
+import API from "../api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -16,8 +16,7 @@ const Contact = () => {
     setStatus({ submitting: true, success: false, error: '' });
     
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-      await axios.post(`${apiUrl}/contact`, formData);
+      await API.post("/api/contact", formData);
       setStatus({ submitting: false, success: true, error: '' });
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setStatus(s => ({ ...s, success: false })), 5000);

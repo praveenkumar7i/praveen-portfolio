@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import { Code, ExternalLink } from "lucide-react";
+import API from "../api";
 
 const Projects = () => {
   const [projects, setProjects] = useState([]);
@@ -10,8 +10,7 @@ const Projects = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-        const res = await axios.get(`${apiUrl}/projects`);
+        const res = await API.get("/api/projects");
         console.log("Projects API Response:", res.data);
         setProjects(res.data);
       } catch (error) {
