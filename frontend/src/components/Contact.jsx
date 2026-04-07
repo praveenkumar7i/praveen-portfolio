@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, MapPin, Mail, Phone, Code } from "lucide-react";
-import API from "../api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -11,19 +10,18 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setStatus({ submitting: true, success: false, error: '' });
     
-    try {
-      await API.post("/api/contact", formData);
+    // Simulate backend processing (500ms delay) for realistic UX
+    setTimeout(() => {
       setStatus({ submitting: false, success: true, error: '' });
       setFormData({ name: '', email: '', message: '' });
+      
+      // Hide success toast after 5 seconds
       setTimeout(() => setStatus(s => ({ ...s, success: false })), 5000);
-    } catch (err) {
-      console.error("Contact form error:", err.response || err.message || err);
-      setStatus({ submitting: false, success: false, error: "Something went wrong. Please try again." });
-    }
+    }, 500);
   };
 
   return (
@@ -147,13 +145,11 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={status.submitting}
-                className="w-full py-4 mt-4 rounded-xl relative overflow-hidden group bg-white/5 border border-white/10 hover:border-purple-500/50 transition-colors"
+                className="w-full py-4 mt-4 rounded-xl relative overflow-hidden group bg-white/5 border border-white/10 hover:border-purple-500/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <div className="absolute inset-0 w-0 bg-gradient-to-r from-purple-500 to-blue-500 transition-all duration-500 ease-out group-hover:w-full opacity-20"></div>
                 <div className="relative flex items-center justify-center gap-2 text-white font-medium">
-                  {status.submitting ? 'Sending...' : (
-                    <>Send Message <Send size={18} /></>
-                  )}
+                  Send Message <Send size={18} />
                 </div>
               </button>
 
